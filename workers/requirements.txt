@@ -1,1 +1,8 @@
+# The LED worker runs as root with the system Python (pi/setup.sh installs these).
 pika
+rpi_ws281x
+adafruit-circuitpython-neopixel
+adafruit-blinka
+# The live calibration engine also needs numpy, scipy and OpenCV. On the Pi
+# install them with apt (python3-numpy python3-scipy python3-opencv): pip
+# would try to compile them, which takes hours on a Pi 3.

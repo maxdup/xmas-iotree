@@ -1,6 +1,6 @@
 from flask import current_app as app, request, make_response
 from flask_restx import Resource, fields, marshal, marshal_with, abort, Namespace
-from api.utils import RequestParser
+from api.utils import RequestParser, require_password
 
 import os
 import json
@@ -34,6 +34,7 @@ class coords_res(Resource):
         return respond(coord_system)
 
     def post(self):
+        require_password()
         try:
             content = request.get_json()
             coord_system = {}

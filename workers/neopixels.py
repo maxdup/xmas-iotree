@@ -43,7 +43,7 @@ def main():
         ps.clear()
 
     def start_script(filepath):
-        p = subprocess.Popen(['python', '{}'.format(filepath)])
+        p = subprocess.Popen([sys.executable, filepath])
         ps.append(p)
 
     def onMessage(ch, method, properties, body):
@@ -61,6 +61,12 @@ def main():
             script = dad_bod['run_script']
             p = start_script(script)
             print('[!] Running {}'.format(script))
+
+        elif 'kill_script' in dad_bod:
+            if isPI:
+                pixels.fill((0, 0, 0))
+                pixels.show()
+            print('[!] Stopped')
 
     channel.basic_consume(queue='neopixel',
                           auto_ack=True,

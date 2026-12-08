@@ -1,9 +1,9 @@
 <!Doctype html>
 <html lang="en">
   <head>
-    <title>IOT-seed</title>
+    <title>Tree</title>
     <meta charset="utf-8">
-    <meta data-n-head="ssr" name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <% if (htmlWebpackPlugin.options.window) { %>
     <script>
       <% for (var varName in htmlWebpackPlugin.options.window) { %>
@@ -11,10 +11,33 @@
       <% } %>
     </script>
     <% } %>
-
   </head>
   <body>
-    <h1>IOT-seed</h1>
-    <div id="buttons"></div>
+    <header>
+      <div id="now">
+        <div class="label">Now playing</div>
+        <div id="now-title"></div>
+      </div>
+      <button id="now-stop" type="button" hidden>Stop</button>
+      <details id="menu">
+        <summary aria-label="Menu">⋯</summary>
+        <nav>
+          <a href="/calibrate">Calibrate</a>
+        </nav>
+      </details>
+    </header>
+
+    <div id="toolbar">
+      <span id="status" class="error"></span>
+      <select id="sort" aria-label="Sort">
+        <option value="added">Newest</option>
+        <option value="title">A–Z</option>
+        <option value="author">Author</option>
+      </select>
+    </div>
+
+    <ul id="list" aria-live="polite">
+      <li class="muted state">Loading…</li>
+    </ul>
   </body>
 </html>

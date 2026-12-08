@@ -1,0 +1,10 @@
+{
+  "title": "Axis sweep",
+  "author": "maxdup",
+  "description": "Three planes sweep the tree together, one per axis: red for X, green for Y, blue for Z. Handy for checking a calibration.",
+  "added": "2022-12-24",
+  "tags": [
+    "3D",
+    "calibration"
+  ]
+}
