@@ -5,7 +5,8 @@
   "main": "webpack.prod.js",
   "scripts": {
     "start": "webpack-dev-server --open --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js"
+    "build": "webpack --config webpack.prod.js",
+    "test": "node src/calibrate/vision.test.mjs"
   },
   "author": "",
   "license": "GPL-3.0",
@@ -27,5 +28,8 @@
     "webpack-cli": "^4.10.0",
     "webpack-dev-server": "^4.10.1",
     "webpack-merge": "^5.8.0"
+  },
+  "dependencies": {
+    "three": "0.180.0"
   }
 }

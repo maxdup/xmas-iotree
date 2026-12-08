@@ -12,7 +12,8 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 module.exports = {
   context: path.join(__dirname, 'src'),
   entry: {
-    app: path.join(dirSrc, 'index.js')
+    app: path.join(dirSrc, 'index.js'),
+    calibrate: path.join(dirSrc, 'calibrate', 'calibrate.js'),
   },
   output: {
     path: dirBuild,

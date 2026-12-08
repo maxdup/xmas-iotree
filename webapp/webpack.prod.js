@@ -18,9 +18,20 @@ prodConfig = {
     new CssMinimizerPlugin(),
     new HtmlWebpackPlugin({
       template: path.join(dirSrc, 'index.ejs'),
+      chunks: ['app'],
       window: {
         conf: {
-          deviceUrl: 'http://192.168.2.112',
+          deviceUrl: '',  // same origin: the page is served by the Pi
+        }
+      }
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(dirSrc, 'calibrate', 'calibrate.ejs'),
+      filename: 'calibrate.html',
+      chunks: ['calibrate'],
+      window: {
+        conf: {
+          deviceUrl: '',  // same origin: the page is served by the Pi
         }
       }
     })],

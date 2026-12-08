@@ -1,3 +1,5 @@
-requests
-opencv-python
-matplotlib
+# For running the solver on a computer (solve_session.py, test_sfm.py).
+# On the Pi these come from apt instead: see pi/setup.sh.
+numpy
+scipy
+opencv-python-headless

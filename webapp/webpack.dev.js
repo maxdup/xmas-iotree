@@ -23,10 +23,22 @@ devConfig = {
   plugins:[
     new HtmlWebpackPlugin({
       template: path.join(dirSrc, 'index.ejs'),
+      chunks: ['app'],
       window: {
         conf: {
           //deviceUrl: 'http://localhost:8000',
-          deviceUrl: 'http://192.168.2.112',
+          deviceUrl: 'http://192.168.3.129',
+        }
+      }
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(dirSrc, 'calibrate', 'calibrate.ejs'),
+      filename: 'calibrate.html',
+      chunks: ['calibrate'],
+      window: {
+        conf: {
+          //deviceUrl: 'http://localhost:8000',
+          deviceUrl: 'http://192.168.3.129',
         }
       }
     }),

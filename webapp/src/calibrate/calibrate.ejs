@@ -1,0 +1,92 @@
+<!Doctype html>
+<html lang="en">
+  <head>
+    <title>Tree calibration</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#000">
+    <% if (htmlWebpackPlugin.options.window) { %>
+    <script>
+      <% for (var varName in htmlWebpackPlugin.options.window) { %>
+      window['<%=varName%>'] = <%= JSON.stringify(htmlWebpackPlugin.options.window[varName]) %>;
+      <% } %>
+    </script>
+    <% } %>
+  </head>
+  <body>
+    <div id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <header id="hud">
+      <svg id="ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" class="track"></circle>
+        <circle cx="18" cy="18" r="15" class="fill" id="ring-fill"></circle>
+      </svg>
+      <div>
+        <div id="sync">searching for the tree…</div>
+        <div id="meter" class="muted"></div>
+      </div>
+    </header>
+
+    <section id="panel">
+      <div id="bar" aria-hidden="true">
+        <span class="seg s3" id="seg3"></span>
+        <span class="seg s2" id="seg2"></span>
+        <span class="seg s1" id="seg1"></span>
+        <span class="seg s0" id="seg0" style="flex-grow:1"></span>
+      </div>
+      <div id="counts">
+        <span class="chip s3" title="good"><i></i><b id="c3">–</b></span>
+        <span class="chip s2" title="placed, needs more angles"><i></i><b id="c2">–</b></span>
+        <span class="chip s1" title="decoded, not placed yet"><i></i><b id="c1">–</b></span>
+        <span class="chip s0" title="never decoded"><i></i><b id="c0">–</b></span>
+      </div>
+      <div id="message">
+        <div id="msg-title">Point the camera at the tree.</div>
+        <div id="msg-detail"></div>
+      </div>
+      <div class="row">
+        <button id="btn-finish">Finish</button>
+        <button id="btn-resume" hidden>Resume</button>
+        <button id="btn-groups" title="Blink only part of the lights per cycle, for dense areas">Blink all</button>
+        <button id="btn-3d">3D</button>
+        <button id="btn-settings">⚙</button>
+      </div>
+      <div id="settings" hidden>
+        <label>Light contrast <span id="thr-val"></span> <span class="muted">(raise if non-lights are circled)</span>
+          <input id="thr" type="range" min="15" max="150" step="5" value="50">
+        </label>
+        <label id="ev-wrap" hidden>Exposure compensation <span id="ev-val"></span>
+          <input id="ev" type="range">
+        </label>
+        <label id="exp-wrap" hidden>Exposure <span id="exp-val"></span>
+          <input id="exp" type="range">
+        </label>
+        <label id="iso-wrap" hidden>ISO <span id="iso-val"></span>
+          <input id="iso" type="range">
+        </label>
+        <div class="row">
+          <button id="btn-focus" hidden>Lock focus</button>
+          <button id="btn-reset" class="danger">Reset session</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="flash" aria-hidden="true"></div>
+
+    <div id="viewer" hidden><button id="btn-3d-close">✕</button></div>
+
+    <div id="start">
+      <h1>Tree calibration</h1>
+      <p>Every light blinks its own number. Walk slowly around the tree with the
+        camera on it. Lights go from <b class="t0">red</b> to <b class="t3">green</b>
+        as they are located; follow the red ones.</p>
+      <p class="muted">Room as dark as possible, phone in portrait.</p>
+      <button id="btn-new">Start new calibration</button>
+      <button id="btn-continue" class="secondary">Continue previous session</button>
+      <p id="start-error" class="error"></p>
+    </div>
+  </body>
+</html>
