@@ -1,47 +1,18 @@
 #!/usr/bin/python
+# Apache mod_wsgi entry point for the tree's web app and API.
+# pi/setup.sh writes the Apache config that points here.
+import os
 import sys
+import glob
 import logging
 
 logging.basicConfig(stream=sys.stderr)
-sys.path.insert(0, "/var/www/xmas-iotree/")
-sys.path.insert(0, "/var/www/xmas-iotree/api/env/lib/python3.9/site-packages")
 
-from api import create_app
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+# The API's packages live in a virtualenv at api/env (created by pi/setup.sh).
+for site in glob.glob(os.path.join(ROOT, 'api', 'env', 'lib', 'python3*', 'site-packages')):
+    sys.path.insert(0, site)
+
+from api import create_app  # NOQA: E402
 application = create_app('config')
-
-# deploying on apache
-# use this as a minimal config
-
-# sudo apt-get install python3-pip apache2 libapache2-mod-wsgi-py3
-# sudo a2enmod wsgi
-
-'''
-<VirtualHost *:80>
-        ErrorLog ${APACHE_LOG_DIR}/error.log
-        CustomLog ${APACHE_LOG_DIR}/access.log combined
-
-        ServerName iotproject.com
-        WSGIDaemonProcess flaskapp user=pi group=gpio
-        WSGIScriptAlias / /var/www/xmas-iotree/flaskapp.wsgi
-
-        <Directory /var/www/xmas-iotree/api/>
-                WSGIProcessGroup flaskapp
-                WSGIApplicationGroup %{GLOBAL}
-                WSGIScriptReloading On
-                Order deny,allow
-                Require all granted
-        </Directory>
-</VirtualHost>
-'''
-# make sure user 'pi' exists
-# make sure group 'gpio' exists
-
-# add /dev/mem permission
-# usermod -a -G gpio pi
-
-# sudo chown -R pi:pi /var/www
-
-
-# sudo apt-get install rabbitmq-server
-# sudo systemctl start rabbitmq-server
-# sudo systemctl enable rabbitmq-server
