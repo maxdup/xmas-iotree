@@ -1,19 +1,25 @@
+# A rising rainbow: a good starting point for your own sequence.
+#
+# Try it:     python tree.py sim scripts/NAME.py     (3D preview in your browser)
+#             python tree.py live scripts/NAME.py    (runs here, shows on the real tree)
+#             python tree.py send scripts/NAME.py    (uploads it to the tree and plays it)
 import time
-from _runtime import Runtime, NLED, COORDS, BOUNDING_BOX
+import colorsys
+
+from _runtime import Runtime, NLED, COORDS
 
 rt = Runtime()
 
-for i in range(NLED):
-    rt[i] = (0, 0, 0)
+start = time.time()
 
-rt.show()
+while True:
+    t = time.time() - start          # seconds since the script started
 
+    for i in range(NLED):
+        x, y, z = COORDS[i]          # where light i is; z goes from -1 (bottom) to 1 (top)
+        hue = (z * 0.5 - t * 0.2) % 1
+        r, g, b = colorsys.hsv_to_rgb(hue, 1, 1)
+        rt[i] = (r * 255, g * 255, b * 255)
 
-while(True):
-    for i in range(len(rt)):
-        rt[i] = ((rt[i][0] + 1) % 255,
-                 (rt[i][1] + 1) % 255,
-                 (rt[i][2] + 1) % 255)
-
-    rt.show()
-    time.sleep(0.1)
+    rt.show()                        # send this frame to the lights
+    time.sleep(0.03)                 # about 30 frames a second
